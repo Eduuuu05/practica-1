@@ -1,0 +1,23 @@
+name: Enviar alerta a ntfy.sh
+
+on:
+  push:
+    branches:
+      - main  # Se ejecuta cuando hay un commit en la rama main
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: Ejecutar el programa Hola Mundo
+        run: |
+          echo "Ejecutando hola.js..."
+          node hola.js || echo "Archivo hola.js no encontrado, continuando..."
+
+      - name: Enviar notificación a ntfy.sh
+        run: |
+          curl -d " Se ha realizado un nuevo commit en la rama main del repositorio practica-1" https://ntfy.sh/devops-itla
